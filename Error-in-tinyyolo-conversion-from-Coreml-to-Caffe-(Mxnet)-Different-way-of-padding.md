@@ -1,32 +1,24 @@
-# Error in conversion from CNTK to Tensorflow(Keras) / different way of padding
+## Error in tinyyolo conversion from Coreml to Caffe  Mxnet Different way of padding
 
-Model: ["resnet18" for Imagenet](https://www.cntk.ai/Models/CNTK_Pretrained/ResNet18_ImageNet_CNTK.model) 
+Model: [Tiny YOLO network from the paper 'YOLO9000: Better, Faster, Stronger' (2016), arXiv:1612.08242](https://s3-us-west-2.amazonaws.com/coreml-models/TinyYOLO.mlmodel) 
 
-Source: CNTK
+Source: COREML
 
-Destination: Tensorflow/Keras
+Destination: Caffe / Mxnet
 
-Author: [namizzz](https://github.com/namizzz)
+Author: [Jiahao](https://github.com/jiahaoyao)
 
 ---
 
 ## Why we find this problem
 
-When we test the CNTK parser and Keras Emitter , using the same weights in every layer.
+When we test the coreml parser and caffe / mxnet Emitter , using the same weights in every layer.
 
-The top 5 results of CNTK model are [(21, 8.249081), (22, 7.760076), (23, 7.4341726), (148, 7.139869), (144, 6.91873)].
+The outputs of coreml model have the shape of 13x13x125.
 
-The top 5 results of Keras model are [(21, 8.8325405), (22, 7.861686), (904, 7.764458), (23, 7.656951), (84, 7.2577667)].
+Nevertheless, the outputs of caffe / mxnet model have the shape of 12x14x125 or 14x14x125 or 14x12x125.
 
-error: 1.9934075
-
-L1 error: 1221.8015
-
-SNR: 3.47439985079
-
-PSNR: 14.5286562821
-
-It's a big error (normally e-6 or e-7 in most conversions).
+It's a big error although the converted model can also run smoothly and the code seems to be error-proof.
 
 ## Test the converted CNTK model code and Tensorflow/Keras model code and check the first layer
 
