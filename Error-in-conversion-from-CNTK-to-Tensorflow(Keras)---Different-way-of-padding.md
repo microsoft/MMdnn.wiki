@@ -71,6 +71,8 @@ It may be caused by:
 
 2.the way of padding is different (as the photo below, the number 2 and 3 means the padding width)
 
+
+
 <img src="https://github.com/Microsoft/MMdnn/blob/master/docs/cntk2keras.jpg">
 
 We set the last value of the matrix from 1 to 100 to make sure why.
