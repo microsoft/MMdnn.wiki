@@ -9,7 +9,7 @@ Destination: Caffe / Mxnet
 Author: [Jiahao](https://github.com/jiahaoyao)
 
 ---
-
+``
 ## Why we find this problem
 
 When we test the coreml parser and caffe / mxnet Emitter , using the same weights in every layer.
@@ -20,13 +20,12 @@ Nevertheless, the outputs of caffe / mxnet model have the shape of 12x14x125 or 
 
 It's a big error although the converted model can also run smoothly and the code seems to be error-proof.
 
-## Test the converted CNTK model code and Tensorflow/Keras model code and check the first layer
+## Convert coreml model code and Mxnet model code and check the code
 
-First, I change the line 41 in the file [mmdnn/conversion/examples/keras/imagenet_test](https://github.com/Microsoft/MMdnn/blob/master/mmdnn/conversion/examples/cntk/imagenet_test.py) 
-to print intermediate result of the first layer(name: Convolution96) 
+First, download the coreml tinyyolo model
 
 ```bash
-$ python -m mmdnn.conversion.examples.keras.imagenet_test -n resnet18_cntk.py -w resnet18_cntk.npy -i mmdnn/conversion/examples/data/seagull.jpg -s cntk -p resnet18
+$ mmdownload -f coreml -n tinyyolo 
 ```
 
 And I also print the result of the first layer in CNTK model, the results in this two model are totally different.
@@ -63,6 +62,10 @@ It may be caused by:
 
 2.the way of padding is different (as the photo below, the number 2 and 3 means the padding width)
 
+[[image/tinyyolo1.png]]
+
+Since the paddings in caffe and mxnet are symmetric, the shapes after this pool layer (kernel size = 2) are even number (12 or 14), not odd (13).
+[[image/tinyyolo2.png]]
 <img src="https://github.com/Microsoft/MMdnn/blob/master/docs/cntk2keras.jpg">
 
 We set the last value of the matrix from 1 to 100 to make sure why.
