@@ -12,7 +12,7 @@ Author: [Jiahao](https://github.com/jiahaoyao)
 
 ## Why we find this problem
 
-We test the tensorflow parser and caffe Emitter, using the same weights in every layer.
+We test the tensorflow parser and caffe emitter, using the same weights in every layer.
 
 The mobilenet v1 gets low SNR result.
 
