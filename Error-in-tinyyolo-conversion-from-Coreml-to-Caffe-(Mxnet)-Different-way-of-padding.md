@@ -12,7 +12,7 @@ Author: [Jiahao](https://github.com/jiahaoyao)
 
 ## Why we find this problem
 
-When we test the coreml parser and caffe / mxnet Emitter , using the same weights in every layer.
+We test the coreml parser and caffe / mxnet Emitter, using the same weights in every layer.
 
 The outputs of coreml model have the shape of 13x13x125.
 
@@ -46,13 +46,13 @@ $ mmtocode -f mxnet --IRModelPath tinyyolo.pb --IRWeightPath tinyyolo.npy --dstM
 ```
 Then, the Mxnet network code snippet is saved as [mx_tinyyolo.py].
 
-Line 33 of `mx_tinyyolo.py` is maxpooling with stride 2
+In the line 33 of `mx_tinyyolo.py` is **maxpooling with stride 2**
 
 ```python 
     maxpooling2d_6  = mx.sym.Pooling(data = leakyrelu_6, global_pool = False, kernel=(2L, 2L), pool_type = 'max', stride=(1L, 1L), pad=(0L, 0L), name = 'maxpooling2d_6')
 ```
 
-Originally in the coreml model, the input of this layer has shape of 13x13, and the output of this layer is supposed to be 13x13. Actually, the padding of this layer is supposed to be `padding_left=1, padding_right=0, padding_top=1, padding_bottom=0`. However, in caffe and coreml model, the padding has to be symmetric, which means `padding_left` has to be equal to `padding_right` and `padding_top` has to be equal to `padding_bottom`. Therefore, the output of this layer can never be 13x13, but 12x14 or 14x12 or 14x14, which can be seen more clearly from the images below. 
+Originally in the coreml model, the input of this layer has shape of 13x13, and the output of this layer is supposed to be 13x13. To be more specific, the padding of this layer is supposed to be `padding_left=1, padding_right=0, padding_top=1, padding_bottom=0`. However, in caffe and coreml model, the padding has to be symmetric, which means `padding_left` has to be equal to `padding_right` and `padding_top` has to be equal to `padding_bottom`. Therefore, the output of this layer can never be 13x13, but 12x14 or 14x12 or 14x14, which can be seen more clearly from the images below. 
 
 
 
@@ -66,4 +66,4 @@ Since the paddings in caffe and mxnet are symmetric, the shapes after this pool 
 [[image/tinyyolo2.png]]
 
 
-One possible solution to this problem can be either adding padding layer before pooling layer when converting to mxnet, or crop the image in order to match the supposed output shape of the pooling layer.
+Possible solutions to this problem can be either adding padding layer before pooling layer when converting to mxnet, or crop the image in order to match the supposed output shape of the pooling layer.
