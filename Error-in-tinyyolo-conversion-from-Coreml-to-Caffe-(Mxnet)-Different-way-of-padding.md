@@ -12,7 +12,7 @@ Author: [Jiahao](https://github.com/jiahaoyao)
 
 ## Why we find this problem
 
-When we test the coreml parser and caffe / mxnet Emitter , using the same weights in every layer.
+We test the coreml parser and caffe / mxnet Emitter, using the same weights in every layer.
 
 The outputs of coreml model have the shape of 13x13x125.
 
@@ -20,77 +20,52 @@ Nevertheless, the outputs of caffe / mxnet model have the shape of 12x14x125 or 
 
 It's a big error although the converted model can also run smoothly and the code seems to be error-proof.
 
-## Test the converted CNTK model code and Tensorflow/Keras model code and check the first layer
+## Convert coreml model code and Mxnet model code and check the code
 
-First, I change the line 41 in the file [mmdnn/conversion/examples/keras/imagenet_test](https://github.com/Microsoft/MMdnn/blob/master/mmdnn/conversion/examples/cntk/imagenet_test.py) 
-to print intermediate result of the first layer(name: Convolution96) 
-
-```bash
-$ python -m mmdnn.conversion.examples.keras.imagenet_test -n resnet18_cntk.py -w resnet18_cntk.npy -i mmdnn/conversion/examples/data/seagull.jpg -s cntk -p resnet18
-```
-
-And I also print the result of the first layer in CNTK model, the results in this two model are totally different.
-
-## Find the reason /Test the "np.ones" weights and inputs in this two code file
-
-The result of Keras model
+First, download the coreml tinyyolo model.
 
 ```bash
-[[25. 35. 35. ... 35. 30. 20.]
- [35. 49. 49. ... 49. 42. 28.]
- [35. 49. 49. ... 49. 42. 28.]
- ...
- [35. 49. 49. ... 49. 42. 28.]
- [30. 42. 42. ... 42. 36. 24.]
- [20. 28. 28. ... 28. 24. 16.]]
+$ mmdownload -f coreml -n tinyyolo 
 ```
-The result of CNTK model
 
+Secondly, convert the coreml model to IR structure.
 ```bash
-[[ 48.  72.  84. ...  84.  84.  60.]
- [ 72. 108. 126. ... 126. 126.  90.]
- [ 84. 126. 147. ... 147. 147. 105.]
- ...
- [ 84. 126. 147. ... 147. 147. 105.]
- [ 84. 126. 147. ... 147. 147. 105.]
- [ 60.  90. 105. ... 105. 105.  75.]]
+$ mmtoir -f coreml -d tinyyolo -n TinyYOLO.mlmodel --dstNodeName MMdnn_Output
 ```
-"16" means the result of "np.ones(4,4)" , "25" means the result of "np.ones(5,5)"
 
-It may be caused by:
+You will get 
+```
+IR network structure is saved as [tinyyolo.json].
+IR network structure is saved as [tinyyolo.pb].
+IR weights are saved as [tinyyolo.npy].
+```
 
-1.the matrix is rotated 180 degrees
-
-2.the way of padding is different (as the photo below, the number 2 and 3 means the padding width)
-
-<img src="https://github.com/Microsoft/MMdnn/blob/master/docs/cntk2keras.jpg">
-
-We set the last value of the matrix from 1 to 100 to make sure why.
-
-The result of Keras model
-
+Finally, convert the IR to mxnet code.
 ```bash
-[[ 75.  105.  105. ...  105.   90.   60.]
-[ 105.  147.  147. ...  147.  126.   84.]
-[ 105.  147.  147. ...  147.  126.   84.]
-...
-[ 105.  147.  147. ...  147.  126.   84.]
-[  90.  126.  126. ...  126. 1131. 1095.]
-[  60.   84.   84. ...   84. 1095. 1071.]
-
+$ mmtocode -f mxnet --IRModelPath tinyyolo.pb --IRWeightPath tinyyolo.npy --dstModelPath mx_tinyyolo.py --dstWeightPath mx_tinyyolo-0000.param
 ```
-The result of CNTK model
+Then, the Mxnet network code snippet is saved as [mx_tinyyolo.py].
 
-```bash
-[[ 48.   72.   84. ...   84.   84.   60.]
-[  72.  108.  126. ...  126.  126.   90.]
-[  84.  126.  147. ...  147.  147.  105.]
-...
-[  84.  126.  147. ...  147.  147.  105.]
-[  84.  126.  147. ...  147. 1170. 1128.]
-[  60.   90.  105. ...  105. 1128. 1098.]]
+In the line 33 of `mx_tinyyolo.py` is **maxpooling with stride 2**
 
+```python 
+    maxpooling2d_6  = mx.sym.Pooling(data = leakyrelu_6, global_pool = False, kernel=(2L, 2L), pool_type = 'max', stride=(1L, 1L), pad=(0L, 0L), name = 'maxpooling2d_6')
 ```
 
-So, it should be the different way of padding resulting in the different result with the use of same weight and input.
+Originally in the coreml model, the input of this layer has shape of 13x13, and the output of this layer is supposed to be 13x13. To be more specific, the padding of this layer is supposed to be `padding_left=1, padding_right=0, padding_top=1, padding_bottom=0`. However, in caffe and coreml model, the padding has to be symmetric, which means `padding_left` has to be equal to `padding_right` and `padding_top` has to be equal to `padding_bottom`. Therefore, the output of this layer can never be 13x13, but 12x14 or 14x12 or 14x14, which can be seen more clearly from the images below. 
 
+
+
+## the reason of the inconsistent shapes is due to symmetric padding in mxnet/ caffe
+
+Different way of padding results in different shape after pooling.
+
+[[image/tinyyolo1.png]]
+
+Since the paddings in caffe and mxnet are symmetric, the shapes after this pool layer (kernel size = 2) are even number (12 or 14), not odd (13).
+[[image/tinyyolo2.png]]
+
+
+Possible solutions to this problem can be either adding padding layer before pooling layer when converting to mxnet, or crop the image in order to match the supposed output shape of the pooling layer.
+
+- [x] Mxnet framework problem is solved by adding padding layer before pooling layer. (2018.5.10)
