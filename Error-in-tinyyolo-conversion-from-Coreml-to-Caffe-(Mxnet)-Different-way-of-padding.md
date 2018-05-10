@@ -68,4 +68,4 @@ Since the paddings in caffe and mxnet are symmetric, the shapes after this pool 
 
 Possible solutions to this problem can be either adding padding layer before pooling layer when converting to mxnet, or crop the image in order to match the supposed output shape of the pooling layer.
 
--[x] Mxnet framework problem is solved by adding padding layer before pooling layer. (2018.5.10)
+- [x] Mxnet framework problem is solved by adding padding layer before pooling layer. (2018.5.10)
