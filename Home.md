@@ -1,1 +1,1 @@
-Welcome to the MMdnn wiki!
+![](https://github.com/Microsoft/MMdnn/blob/master/docs/Poster-MMdnn.jpg)
