@@ -24,3 +24,5 @@ The original avgpool in Pytorch is average pooling with implicit padding. That m
 [[image/avgpool.png]]
 
 Therefore, in order to solve this problem, we have to be more carefully when convert the padding. However, the difficulty lies in that not all framework have the same format of `pooling`, or `convolution` layer. That is why we originally emit the `padding` first and then do the `pooling`.
+
+The issue is also discussed in [Mxnet issue #10194](https://github.com/apache/incubator-mxnet/issues/10194)
