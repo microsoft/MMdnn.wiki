@@ -18,19 +18,25 @@ Our tensorflow parser works on those op from `tf.layers`. Nevertheless, the op o
 
 The difficulty in `slim` module is that there are lots of `condition` operator in the graph.
 
-<div align = 'center'>
-<img src = "./image/layers-bn" width='280px'>
-<img src = "https://raw.githubusercontent.com/hzxsnczpku/banrinochoujou/master/images/Swimmer.png" width='280px'>
-<img src = "https://raw.githubusercontent.com/hzxsnczpku/banrinochoujou/master/images/InvertedPendulum.png" width='280px'>
-<br>
-<img src = "https://raw.githubusercontent.com/hzxsnczpku/banrinochoujou/master/images/Reacher.png" width='280px'>
-<img src = "https://raw.githubusercontent.com/hzxsnczpku/banrinochoujou/master/images/InvertedDoublePendulum.png" width='280px'>
-<img src = "https://raw.githubusercontent.com/hzxsnczpku/banrinochoujou/master/images/Hopper.png" width='280px'>
-<br>
-<img src = "https://raw.githubusercontent.com/hzxsnczpku/banrinochoujou/master/images/Walker2d.png" width='280px'>
-<img src = "https://raw.githubusercontent.com/hzxsnczpku/banrinochoujou/master/images/Humanoid.png" width='280px'>
-<img src = "https://raw.githubusercontent.com/hzxsnczpku/banrinochoujou/master/images/HumanoidStandup.png" width='280px'>
-<br>
-<img src = "https://raw.githubusercontent.com/hzxsnczpku/banrinochoujou/master/images/Ant.png" width='280px'>
-</div>
+In graph definition, we can see the difference in tensorboard.
 
+`tf.layers`
+[[image/layers-bn.png]]  
+
+`tf.slim`
+ [[image/slim-bn0.png]]
+ [[image/slim-bn1.png]]
+
+We can output the inputs of the `FusedBatchNorm` operator.
+
+`tf.layers`
+[[image/layers-fusebn.png]]  
+
+`tf.slim`
+ [[image/slim-fusebn.png]]
+
+For the `flatten` layer in `slim`, it is also built up with many small ops.
+
+[[image/slim-flat.png]]
+
+To conclude, the complexity of the ops adds to the difficulty of conversion.
