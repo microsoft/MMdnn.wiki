@@ -18,6 +18,8 @@ Our tensorflow parser works on those op from `tf.layers`. Nevertheless, the op o
 
 The difficulty in `slim` module is that there are lots of `condition` operator in the graph.
 
+
+## The difference of `tf.layers` and `tf.slim`
 In graph definition, we can see the difference in tensorboard.
 
 `tf.layers`
@@ -38,5 +40,6 @@ We can output the inputs of the `FusedBatchNorm` operator.
 For the `flatten` layer in `slim`, it is also built up with many small ops.
 
 [[image/slim-flat.png]]
+
 
 To conclude, the complexity of the ops adds to the difficulty of conversion.
