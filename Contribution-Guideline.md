@@ -1,3 +1,13 @@
+###  Contribution Guideline
+
+Author: [namizzz](https://github.com/namizzz)
+
+----
+## How To Add Customized Operator
+Two steps are listed below:
+* Implement original framework to IR part: get the attribute from the source_node and also add IR properties to IR node in the original framework parser file. [more detail](https://github.com/Microsoft/MMdnn/wiki/Contribution-Guideline#how-to-edit-parsers)
+* Implement IR to destination framework part: get IR properties and generate the target code. [more detail](https://github.com/Microsoft/MMdnn/wiki/Contribution-Guideline#how-to-edit-emitters)
+
 ## How To Edit Parsers
 When you make some changes:
 * Start with 'rename_'  to add the new funtion to convert the new type source node to IR node
