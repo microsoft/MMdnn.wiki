@@ -65,7 +65,7 @@ root@476b31eb9213:
 File Structure of your_model:
 ```
 ├── your_model
-  ├── 1                   => It's version of your model, it's also a must.
+  ├── 1                   => It's version of your model, it's also a **must**.
     ├── saved_model.pb
     └── variables
       ├── variables.data-00000-of-00001
@@ -74,4 +74,29 @@ File Structure of your_model:
 ```
 
 
+## Run your model using serving format in container
+```cmd
+bazel-bin/tensorflow_serving/model_servers/tensorflow_model_server --port=9000 --model_name=tensorflow-serving --model_base_path=/tensorflow_serving/ &>test_log &
+[1] 26798
+```
+**model_base_path **is the absolute path of your exported model in the docker.
+
+Then, check the running log file and you will see 
+```cmd
+cat test_log 
+```
+[[image/tf_via_docker_success.PNG]]  
+
+## Creat the Client
+1. pip install grpcio grpcio-tools
+2. go out of the docker and use the serving TF [(client code)](https://github.com/Microsoft/MMdnn/blob/master/docs/client.py)
+
+
+## Reference
+
+1. https://www.tensorflow.org/serving/serving_inception
+
+2. https://www.youtube.com/watch?v=SsaJJsRvwIs&lc=z23evh2p1xiacv4fvacdp434cpgd0yx25vdlosz0g4xw03c010c
+
+   code file: https://drive.google.com/drive/folders/16rP7q4yzoemAJx3aA82icjqiZTGsZtar
 
