@@ -1,5 +1,10 @@
-PyTorch : https://github.com/Microsoft/MMdnn/issues/241
+PyTorch : 
 
+https://github.com/Microsoft/MMdnn/issues/241
+
+https://github.com/Microsoft/MMdnn/issues/281
+
+--------------------------------------------------------
 Keras : 
 ```python
 
