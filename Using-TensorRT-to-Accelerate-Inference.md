@@ -89,7 +89,7 @@ $ pip install mmdnn
 
 #### 2. Download inception_v3 model and transfer it from pytorch to Tensorflow
 
-You can using the below lines to download the inception_v3 model or you can download it directly from [model collection](https://github.com/Microsoft/MMdnn/blob/master/mmdnn/models/README.md#model-collection)
+You can using the below lines to download the inception_v3 model or you can download it directly from [model collection](https://github.com/Microsoft/MMdnn/blob/master/mmdnn/models/README.md#model-collection).
 
 ```bash
 $ mmdownload -f pytorch -n inception_v3 -o './'
@@ -201,7 +201,7 @@ engine = trt.utils.uff_to_trt_engine(G_LOGGER, uff_model, parser, 1, 1 << 20)
 parser.destroy()
 ```
 
-Third,  get the test image. We use the image which is './MMdnn/conversion/example/data/seagull.jpg'.
+Third, get the test image. We use the image which is './MMdnn/mmdnn/conversion/example/data/seagull.jpg'.
 
 ```python
 path = './MMdnn/mmdnn/conversion/examples/data/seagull.jpg'
@@ -237,7 +237,7 @@ cuda.memcpy_dtoh_async(output, d_output, stream)
 stream.synchronize()
 ```
 
-Last,  get the prediction
+Last,  get the prediction.
 
 ```python
 imagenet_file_path = './MMdnn/mmdnn/conversion/examples/data/imagenet_1000.txt'
