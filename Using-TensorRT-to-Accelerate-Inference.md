@@ -19,7 +19,8 @@ The core of TensorRT™ is a C++ library that facilitates high performance infer
 3. De-serialize engine.  Load and de-serialize a saved plan file to create a Tensor engine object.
 
 4. Deploy Runtime. Deploy the generated TensorRT runtime engine to the  target platform and use it to run inference on new data.
-
+![TensorRT: Import and optimize trained models to generate inference engines](https://devblogs.nvidia.com/wp-content/uploads/2017/12/pasted-image-0-5.png)
+![TensorRT: Deploy generated runtime inference engine for inference](https://devblogs.nvidia.com/wp-content/uploads/2017/12/pasted-image-0-6.png)
 ### TensorRT Supported Layers
 
 |                |               |                |             |                |
@@ -176,7 +177,7 @@ with tf.Session(graph=tf.Graph()) as sess:
     graphdef,
     OUTPUT_NAMES)    
     tf_model = tf.graph_util.remove_training_nodes(frozen_graph)
-	uff_model = uff.from_tensorflow(tf_model, OUTPUT_NAMES)
+    uff_model = uff.from_tensorflow(tf_model, OUTPUT_NAMES)
 ```
 
 ```bash
